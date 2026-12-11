@@ -25,6 +25,7 @@
       :root { --target-size: 46px; }
     }
     * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
     html {
       scroll-padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
     }
@@ -905,24 +906,28 @@
           return;
         } catch {}
       }
-      try {
-        const res = await fetch('/api/profile');
-        if (res.ok) {
-          const data = await res.json();
-          baseProfile = data.profile;
-          serverAiReady = Boolean(data.ai_ready);
-          els.profileJson.value = JSON.stringify(baseProfile, null, 2);
-          els.profileBadge.textContent = (data.is_local ? 'Local profile' : 'Template') + (serverAiReady ? ' • AI Ready' : '');
-          buildTailoredResume();
-          return;
-        }
-      } catch {}
+      const isStaticHost = location.hostname.endsWith('github.io') || location.protocol === 'file:';
+      if (!isStaticHost) {
+        try {
+          const res = await fetch('/api/profile');
+          if (res.ok) {
+            const data = await res.json();
+            baseProfile = data.profile;
+            serverAiReady = Boolean(data.ai_ready);
+            els.profileJson.value = JSON.stringify(baseProfile, null, 2);
+            els.profileBadge.textContent = (data.is_local ? 'Local profile' : 'Template') + (serverAiReady ? ' • AI Ready' : '');
+            buildTailoredResume();
+            return;
+          }
+        } catch {}
+      }
       // Static fallback (e.g. GitHub Pages)
       try {
         const res = await fetch('./profile.example.json');
+        if (!res.ok) throw new Error('Template fetch failed');
         baseProfile = await res.json();
         els.profileJson.value = JSON.stringify(baseProfile, null, 2);
-        els.profileBadge.textContent = 'Template (edit in Optional panel)';
+        els.profileBadge.textContent = 'Template (paste your JSON in Optional)';
         buildTailoredResume();
       } catch {
         els.profileBadge.textContent = 'Offline template';
