@@ -1,0 +1,56 @@
+{
+  "name": "YOUR NAME",
+  "headline_general": "Digital Marketing & AI Automation Specialist",
+  "headline_pharma": "Digital Marketing & AI Automation Specialist",
+  "location": "City, Country",
+  "phone": "+00 0000000000",
+  "email": "you@example.com",
+  "linkedin": "",
+  "portfolio": "",
+  "summaries": {
+    "general": "Digital Marketing & AI Automation Specialist with experience in performance marketing, brand growth, digital operations and workflow automation.",
+    "pharma": "Digital Marketing & AI Automation Specialist with healthcare/pharmaceutical marketing, lead lifecycle management and AI workflow automation experience."
+  },
+  "experience": [
+    {
+      "role": "Sr. Digital Marketing & Automation Executive",
+      "company": "Company Name",
+      "dates": "Oct 2024 – Present",
+      "note": "",
+      "bullets_general": [
+        "Manage end-to-end digital marketing across multiple business divisions, including brand communication, content strategy and social media.",
+        "Manage Meta Ads and Google Ads campaigns for lead generation and campaign optimization."
+      ],
+      "bullets_pharma": [
+        "Manage end-to-end digital marketing across therapeutic divisions, including brand communication, content strategy and social media.",
+        "Manage Meta Ads and Google Ads campaigns for lead generation and campaign optimization."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Marketing Automation",
+      "description": "Developed automated reporting and lead management workflows connecting marketing and CRM platforms."
+    }
+  ],
+  "skills_general": [
+    "Digital Marketing Strategy",
+    "Meta Ads",
+    "Google Ads",
+    "Lead Generation",
+    "CRM Integration",
+    "Workflow Automation"
+  ],
+  "skills_pharma": [
+    "Pharmaceutical & B2B Marketing",
+    "Meta Ads",
+    "Google Ads",
+    "Lead Generation",
+    "CRM Integration",
+    "AI & Workflow Automation"
+  ],
+  "education": {
+    "degree": "Bachelor of Pharmacy (B.Pharm) | University | 2020 – 2024",
+    "certs": "Digital Marketing Course | Meta Ads Expert Course"
+  }
+}

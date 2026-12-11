@@ -1,0 +1,8 @@
+# Personal resume data & generated PDFs (never push to public GitHub)
+profile.local.json
+PDF/
+*.pdf
+.env
+__pycache__/
+*.pyc
+.venv/

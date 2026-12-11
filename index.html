@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Resume Tailor • India &amp; Morning-IST Remote</title>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --accent: #1e3a4c;
+      --accent-2: #0f766e;
+      --accent-soft: #e6f0f4;
+      --warn-bg: #fef3c7;
+      --warn-ink: #92400e;
+      --ok-bg: #dcfce7;
+      --ok-ink: #166534;
+      --target-size: 38px;
+      color-scheme: light;
+    }
+    @media (pointer: coarse) {
+      :root { --target-size: 46px; }
+    }
+    * { box-sizing: border-box; }
+    html {
+      scroll-padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+    }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+      overflow-wrap: break-word;
+      padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0px));
+    }
+    h1, h2, h3 { text-wrap: balance; margin: 0; }
+    p, li { text-wrap: pretty; }
+
+    header.topbar {
+      background: var(--accent);
+      color: #fff;
+      padding: max(0.85rem, env(safe-area-inset-top, 0px)) 1rem 0.85rem;
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .topbar h1 { font-size: clamp(1.05rem, 1rem + 0.6vw, 1.35rem); }
+    .topbar-sub { font-size: 0.85rem; opacity: 0.9; }
+
+    main.shell {
+      max-width: 1180px;
+      margin: 1rem auto;
+      padding-inline: max(0.75rem, env(safe-area-inset-left, 0px)) max(0.75rem, env(safe-area-inset-right, 0px));
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    @media (min-width: 960px) {
+      main.shell {
+        grid-template-columns: minmax(340px, 440px) 1fr;
+        align-items: start;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      box-shadow: 0 1px 2px rgb(15 23 42 / 0.04);
+    }
+    .stack { display: flex; flex-direction: column; gap: 0.9rem; }
+    .field { display: flex; flex-direction: column; gap: 0.3rem; }
+    label { font-weight: 600; font-size: 0.92rem; }
+    .hint { font-size: 0.82rem; color: var(--muted); }
+
+    input, select, textarea, button {
+      font: inherit;
+      font-size: max(1rem, 1em);
+      min-block-size: var(--target-size);
+    }
+    input[type="text"], input[type="url"], input[type="password"], select, textarea {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid #64748b;
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink);
+    }
+    textarea { min-height: 150px; resize: vertical; }
+    input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible {
+      outline: 3px solid #0b57d0;
+      outline-offset: 2px;
+    }
+
+    fieldset {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.7rem 0.8rem;
+      margin: 0;
+    }
+    legend {
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 0 0.35rem;
+      color: var(--accent);
+    }
+    .radio-grid, .chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    label.pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: #f8fafc;
+      font-weight: 500;
+      font-size: 0.88rem;
+      cursor: pointer;
+      min-block-size: var(--target-size);
+    }
+    label.pill:has(input:checked) {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    input[type="radio"], input[type="checkbox"] {
+      accent-color: var(--accent);
+      min-block-size: auto;
+      width: 1.05rem;
+      height: 1.05rem;
+    }
+
+    .tz-card {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 0.65rem 0.8rem;
+      font-size: 0.86rem;
+    }
+    .tz-card strong { color: var(--accent); }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      align-items: center;
+    }
+    button.btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.55rem 0.95rem;
+      border-radius: 8px;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      min-inline-size: var(--target-size);
+    }
+    button.btn.secondary {
+      background: #fff;
+      color: var(--accent);
+    }
+    button.btn.teal {
+      background: var(--accent-2);
+      border-color: var(--accent-2);
+    }
+    button.btn:disabled { opacity: 0.6; cursor: wait; }
+
+    .copy { position: relative; display: inline-flex; align-items: center; gap: 0.4rem; }
+    .tip {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ok-ink);
+      opacity: 0;
+      transition: opacity 0.15s;
+    }
+    .copy-button[data-copied] + .tip { opacity: 1; }
+    .copy-button[data-failed] + .tip { opacity: 1; color: #b91c1c; }
+
+    .kw-box {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      padding: 0.75rem;
+      border-radius: 8px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+    .kw-list { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .kw-tag {
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .kw-hit { background: var(--ok-bg); color: var(--ok-ink); }
+    button.kw-add {
+      min-block-size: 32px;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      border: 1px dashed #b45309;
+      background: var(--warn-bg);
+      color: var(--warn-ink);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    details.panel {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.55rem 0.75rem;
+      background: #fafafa;
+    }
+    details.panel summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      min-block-size: 32px;
+      display: flex;
+      align-items: center;
+    }
+
+    /* Resume Paper Preview */
+    .paper-wrap {
+      overflow-x: auto;
+      padding: 0.25rem;
+    }
+    .resume-paper {
+      background: #fff;
+      color: #111827;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 0.5in 0.55in;
+      font-family: "Calibri", "Segoe UI", Arial, sans-serif;
+      font-size: 9.7pt;
+      line-height: 1.32;
+      max-width: 8.27in;
+      margin: 0 auto;
+    }
+    .r-name { font-size: 19.5pt; font-weight: 700; color: #1e3a4c; letter-spacing: 0.4px; }
+    .r-headline { font-size: 10.6pt; font-weight: 700; margin-top: 2px; }
+    .r-contact { font-size: 9.3pt; color: #1f2937; margin-top: 2px; margin-bottom: 9px; }
+    .r-sec {
+      font-size: 9.8pt;
+      font-weight: 700;
+      color: #1e3a4c;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      margin: 9px 0 3px;
+    }
+    .r-exp-head { font-weight: 700; margin: 5px 0 2px; }
+    .resume-paper ul { margin: 0 0 3px; padding-left: 16px; }
+    .resume-paper li { margin-bottom: 2px; }
+    .resume-paper p { margin: 0 0 4px; }
+    .r-deg { font-weight: 700; }
+
+    #plainOutput {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85rem;
+      min-height: 220px;
+    }
+    .status-line {
+      font-size: 0.85rem;
+      color: var(--muted);
+      min-height: 1.2em;
+    }
+
+    @media print {
+      @page { size: A4; margin: 0.45in 0.55in; }
+      body { background: #fff; padding: 0; }
+      header.topbar, .controls-col, .output-toolbar, .kw-box, #plainSection { display: none !important; }
+      main.shell { display: block; margin: 0; padding: 0; }
+      .preview-card { border: none; box-shadow: none; padding: 0; }
+      .resume-paper { border: none; padding: 0; max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <h1>Resume Tailor</h1>
+        <div class="topbar-sub">India &amp; Morning-IST Remote (6:00 AM – 3:00 PM IST)</div>
+      </div>
+      <div class="topbar-sub" id="profileBadge">Loading profile…</div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- Left Column: Controls -->
+    <section class="card controls-col" aria-label="Tailoring Controls">
+      <form id="tailorForm" class="stack">
+        <fieldset>
+          <legend>1. Base Track</legend>
+          <div class="radio-grid">
+            <label class="pill"><input type="radio" name="track" value="general" checked> Digital Marketing &amp; AI</label>
+            <label class="pill"><input type="radio" name="track" value="pharma"> Healthcare / Pharma</label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="countrySelect">2. Target Country / Timezone (6 AM – 3 PM IST fit)</label>
+          <select id="countrySelect" name="country"></select>
+          <div class="tz-card" id="tzInfo"></div>
+        </div>
+
+        <div class="field">
+          <label for="jdInput">3. Paste Job Description (JD)</label>
+          <textarea id="jdInput" name="jd" placeholder="Paste the company's job description, role, and requirements here…"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="roleOverride">Target Role Title (optional override)</label>
+          <input type="text" id="roleOverride" name="roleOverride" placeholder="Auto-detected from JD if blank">
+        </div>
+
+        <fieldset>
+          <legend>4. Skill Boost &amp; Framing</legend>
+          <div class="chip-grid">
+            <label class="pill"><input type="checkbox" name="emphasis" value="ads"> Paid Ads &amp; ROAS</label>
+            <label class="pill"><input type="checkbox" name="emphasis" value="ai"> AI &amp; Automation</label>
+            <label class="pill"><input type="checkbox" name="emphasis" value="crm"> CRM &amp; Lead Lifecycle</label>
+            <label class="pill"><input type="checkbox" name="emphasis" value="social"> Organic Social Growth</label>
+            <label class="pill"><input type="checkbox" name="emphasis" value="pharma"> Pharma / Healthcare</label>
+          </div>
+          <div style="margin-top:0.5rem;" class="chip-grid">
+            <label class="pill"><input type="checkbox" id="bragMode" name="bragMode" checked> High-Impact ("Brag") Framing</label>
+            <label class="pill"><input type="checkbox" id="tzHeader" name="tzHeader" checked> Show Remote IST Overlap in Header</label>
+          </div>
+        </fieldset>
+
+        <details class="panel">
+          <summary>Optional: LinkedIn / Portfolio / Gemini AI Key</summary>
+          <div class="stack" style="margin-top:0.6rem;">
+            <div class="field">
+              <label for="linkedinInput">LinkedIn / Portfolio URL (saved on device)</label>
+              <input type="url" id="linkedinInput" placeholder="https://linkedin.com/in/…" autocorrect="off" autocapitalize="none" spellcheck="false">
+            </div>
+            <div class="field">
+              <label for="apiKeyInput">Gemini API Key (optional for AI rewrite)</label>
+              <input type="password" id="apiKeyInput" placeholder="Leave blank for instant built-in tailoring" autocomplete="off">
+              <span class="hint">Stored only in this browser's localStorage. Built-in rule tailoring works without any key.</span>
+            </div>
+            <div class="field">
+              <label for="profileJsonInput">Edit Local Profile JSON (for GitHub Pages / mobile)</label>
+              <textarea id="profileJsonInput" style="min-height:110px; font-family:monospace; font-size:0.82rem;"></textarea>
+              <div class="btn-row">
+                <button type="button" class="btn secondary" id="saveProfileBtn">Save to Browser</button>
+                <button type="button" class="btn secondary" id="resetProfileBtn">Reload Server Profile</button>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <div class="btn-row">
+          <button type="submit" class="btn teal" id="tailorBtn">Tailor &amp; Rewrite Resume</button>
+          <button type="button" class="btn secondary" id="localTailorBtn">Quick Local Match</button>
+        </div>
+        <div class="status-line" id="statusLine" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <!-- Right Column: Output -->
+    <section class="card preview-card stack" aria-label="Tailored Output">
+      <div class="btn-row output-toolbar">
+        <span class="copy">
+          <button type="button" class="btn secondary copy-button" command="--copy" commandfor="plainOutput" aria-label="Copy tailored resume text">Copy Text</button>
+          <span class="tip" role="status"></span>
+        </span>
+        <button type="button" class="btn" id="downloadPdfBtn">Download 1-Page PDF</button>
+        <button type="button" class="btn secondary" id="printBtn">Print / Save PDF</button>
+      </div>
+
+      <div class="kw-box" id="kwBox" hidden>
+        <div><strong>JD Match:</strong> <span id="kwSummary"></span></div>
+        <div id="fitPitch" class="hint" hidden></div>
+        <div class="kw-list" id="kwMatched"></div>
+        <div class="hint" id="kwMissingHint" hidden>Tap any JD skill below to add it to Core Skills (only add tools you genuinely know):</div>
+        <div class="kw-list" id="kwMissing"></div>
+      </div>
+
+      <div class="paper-wrap">
+        <article class="resume-paper" id="resumePaper" aria-label="1-Page Resume Preview"></article>
+      </div>
+
+      <div class="field" id="plainSection">
+        <label for="plainOutput">Copy-Ready Plain Text (editable before copying)</label>
+        <textarea id="plainOutput"></textarea>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const COUNTRIES = [
+      {
+        id: 'au-east',
+        label: 'Australia – Sydney / Melbourne / Brisbane (AEST/AEDT)',
+        tz: 'UTC+10 / UTC+11',
+        overlap: '6:00 AM – 3:00 PM IST = 10:30 AM – 7:30 PM AEST (~6.5 hrs core overlap)',
+        paper: 'A4',
+        spelling: 'uk',
+        locationText: 'India (Remote • AEST/IST Overlap: 6 AM – 3 PM IST)',
+        rules: 'A4, UK/AU spelling (optimise, organisation), NO photo/DOB, plain direct metric-driven bullets, label part-time concurrent roles clearly.'
+      },
+      {
+        id: 'au-west',
+        label: 'Australia – Perth / WA (AWST)',
+        tz: 'UTC+8',
+        overlap: '9:00 AM – 5:00 PM AWST = 6:30 AM – 2:30 PM IST (8.5 hrs — near 1:1 match!)',
+        paper: 'A4',
+        spelling: 'uk',
+        locationText: 'India (Remote • AWST Overlap: 6:30 AM – 2:30 PM IST)',
+        rules: 'A4, UK/AU spelling, NO photo/DOB, outcome-focused.'
+      },
+      {
+        id: 'singapore',
+        label: 'Singapore – APAC Hub (SGT)',
+        tz: 'UTC+8',
+        overlap: '9:00 AM – 6:00 PM SGT = 6:30 AM – 3:30 PM IST (8.5 hrs — almost exact match!)',
+        paper: 'A4',
+        spelling: 'uk',
+        locationText: 'India (Remote • SGT Overlap: 6:00 AM – 3:00 PM IST)',
+        rules: 'A4, concise metric-first bullets, highlight multi-brand/APAC digital ops, CRM & automation ROI.'
+      },
+      {
+        id: 'my-hk-ph',
+        label: 'Malaysia / Hong Kong / Philippines (UTC+8)',
+        tz: 'UTC+8',
+        overlap: '9:00 AM – 6:00 PM local = 6:30 AM – 3:30 PM IST (8.5 hrs exact overlap)',
+        paper: 'A4',
+        spelling: 'uk',
+        locationText: 'India (Remote • UTC+8 Overlap: 6:00 AM – 3:00 PM IST)',
+        rules: 'A4, concise English CV, highlight cross-market campaigns, paid ads, and async execution.'
+      },
+      {
+        id: 'jp-kr',
+        label: 'Japan / South Korea – English Remote (JST/KST)',
+        tz: 'UTC+9',
+        overlap: '9:00 AM – 6:00 PM JST/KST = 5:30 AM – 2:30 PM IST (8.5 hrs exact overlap!)',
+        paper: 'A4',
+        spelling: 'us',
+        locationText: 'India (Remote • JST/KST Overlap: 6:00 AM – 3:00 PM IST)',
+        rules: 'A4 international English resume, clear verifiable metrics, international marketplace & automation focus.'
+      },
+      {
+        id: 'nz',
+        label: 'New Zealand (NZST/NZDT)',
+        tz: 'UTC+12 / UTC+13',
+        overlap: '6:00 AM – 3:00 PM IST = 12:30 PM – 9:30 PM NZST (4.5 hrs afternoon overlap; 5 AM IST gives 5.5 hrs)',
+        paper: 'A4',
+        spelling: 'uk',
+        locationText: 'India (Remote • NZST Overlap from 6:00 AM IST)',
+        rules: 'A4, NZ/UK spelling, grounded low-hype tone, no photo/DOB, highlight remote reliability.'
+      },
+      {
+        id: 'sea',
+        label: 'Thailand / Vietnam / Indonesia WIB (UTC+7)',
+        tz: 'UTC+7',
+        overlap: '9:00 AM – 6:00 PM local = 7:30 AM – 4:30 PM IST (7.5 hrs overlap)',
+        paper: 'A4',
+        spelling: 'us',
+        locationText: 'India (Remote • UTC+7 Overlap: 6:00 AM – 3:00 PM IST)',
+        rules: 'A4, startup/growth metrics, paid ads & marketing automation focus.'
+      },
+      {
+        id: 'india',
+        label: 'India (IST Local / Remote)',
+        tz: 'UTC+5:30',
+        overlap: 'Standard IST business hours',
+        paper: 'A4',
+        spelling: 'us',
+        locationText: '',
+        rules: 'A4, keeps Indian context, WhatsApp Business API, Pabbly, and pharma/B2B domain details.'
+      },
+      {
+        id: 'us-async',
+        label: 'USA – Async / West Coast Handoff (PST/EST)',
+        tz: 'UTC-8 to UTC-5',
+        overlap: 'Note: US 9–5 is night in India; works best for async roles or late-US overlap (until 6:30 AM IST PST).',
+        paper: 'Letter',
+        spelling: 'us',
+        locationText: 'India (Remote • Async / Morning IST Overlap)',
+        rules: 'US Letter, strict 1-page ATS, US spelling (optimize, organization), impact-first bullets.'
+      }
+    ];
+
+    const JD_KEYWORDS = [
+      { key: 'Meta Ads', terms: ['meta ads', 'facebook ads', 'instagram ads', 'fb ads', 'meta business'] },
+      { key: 'Google Ads', terms: ['google ads', 'adwords', 'sem', 'ppc', 'search ads', 'pmax', 'performance max'] },
+      { key: 'Performance Marketing', terms: ['performance marketing', 'paid media', 'paid acquisition', 'roas', 'cac', 'cpl', 'media buying'] },
+      { key: 'SEO', terms: ['seo', 'search engine optimization', 'search engine optimisation', 'organic search', 'ahrefs', 'semrush'] },
+      { key: 'Google Analytics (GA4)', terms: ['ga4', 'google analytics', 'tag manager', 'gtm', 'tracking', 'attribution'] },
+      { key: 'CRM Integration', terms: ['crm', 'hubspot', 'salesforce', 'zoho', 'lead management', 'pipeline'] },
+      { key: 'Lead Generation', terms: ['lead generation', 'lead gen', 'demand gen', 'funnel', 'conversion rate', 'cro'] },
+      { key: 'Marketing Automation', terms: ['marketing automation', 'workflow automation', 'automated workflows', 'nurturing', 'drip'] },
+      { key: 'Generative AI & AI Tools', terms: ['generative ai', 'ai tools', 'ai automation', 'llm', 'chatgpt', 'prompt', 'ai-powered'] },
+      { key: 'API Integration', terms: ['api', 'webhook', 'webhooks', 'pabbly', 'zapier', 'make.com', 'n8n'] },
+      { key: 'WhatsApp Business API', terms: ['whatsapp', 'chatbot', 'chatbots', 'conversational'] },
+      { key: 'Email Marketing', terms: ['email marketing', 'klaviyo', 'mailchimp', 'brevo', 'deliverability', 'newsletter'] },
+      { key: 'Social Media Growth', terms: ['social media', 'instagram', 'youtube', 'reels', 'short-form', 'tiktok', 'community'] },
+      { key: 'Content Strategy', terms: ['content strategy', 'copywriting', 'creative', 'video production', 'storytelling'] },
+      { key: 'B2B Marketing', terms: ['b2b', 'enterprise', 'saAs', 'saas', 'account-based'] },
+      { key: 'E-Commerce / D2C', terms: ['ecommerce', 'e-commerce', 'd2c', 'shopify', 'woocommerce', 'product sales'] },
+      { key: 'Website & App Operations', terms: ['website', 'wordpress', 'landing page', 'mobile app', 'app marketing'] },
+      { key: 'Pharmaceutical / Healthcare Marketing', terms: ['pharma', 'pharmaceutical', 'healthcare', 'medical', 'therapeutic', 'clinic', 'medtech'] }
+    ];
+
+    let baseProfile = null;
+    let currentTailored = null;
+    let extraSkills = new Set();
+    let serverAiReady = false;
+
+    const els = {
+      country: document.getElementById('countrySelect'),
+      tzInfo: document.getElementById('tzInfo'),
+      jd: document.getElementById('jdInput'),
+      roleOverride: document.getElementById('roleOverride'),
+      bragMode: document.getElementById('bragMode'),
+      tzHeader: document.getElementById('tzHeader'),
+      linkedin: document.getElementById('linkedinInput'),
+      apiKey: document.getElementById('apiKeyInput'),
+      profileJson: document.getElementById('profileJsonInput'),
+      profileBadge: document.getElementById('profileBadge'),
+      status: document.getElementById('statusLine'),
+      paper: document.getElementById('resumePaper'),
+      plain: document.getElementById('plainOutput'),
+      kwBox: document.getElementById('kwBox'),
+      kwSummary: document.getElementById('kwSummary'),
+      fitPitch: document.getElementById('fitPitch'),
+      kwMatched: document.getElementById('kwMatched'),
+      kwMissingHint: document.getElementById('kwMissingHint'),
+      kwMissing: document.getElementById('kwMissing')
+    };
+
+    function initCountries() {
+      els.country.innerHTML = COUNTRIES.map(c => `<option value="${c.id}">${c.label}</option>`).join('');
+      updateTzCard();
+    }
+
+    function getCountry() {
+      return COUNTRIES.find(c => c.id === els.country.value) || COUNTRIES[0];
+    }
+
+    function updateTzCard() {
+      const c = getCountry();
+      els.tzInfo.innerHTML = `<strong>${c.tz}</strong> • ${c.overlap}<br><span><strong>Resume Standard (${c.paper}):</strong> ${c.rules}</span>`;
+    }
+
+    function applySpelling(text, mode) {
+      if (mode !== 'uk') return text;
+      return text
+        .replace(/\bspecialized\b/gi, m => m[0] === 'S' ? 'Specialised' : 'specialised')
+        .replace(/\boptimization\b/gi, m => m[0] === 'O' ? 'Optimisation' : 'optimisation')
+        .replace(/\boptimize\b/gi, m => m[0] === 'O' ? 'Optimise' : 'optimise')
+        .replace(/\bprogram\b/gi, m => m[0] === 'P' ? 'Programme' : 'programme')
+        .replace(/\borganization\b/gi, m => m[0] === 'O' ? 'Organisation' : 'organisation')
+        .replace(/\banalyze\b/gi, m => m[0] === 'A' ? 'Analyse' : 'analyse');
+    }
+
+    function extractJdSignals(jdText) {
+      const lower = jdText.toLowerCase();
+      const matched = [];
+      const missing = [];
+      for (const item of JD_KEYWORDS) {
+        if (item.terms.some(t => lower.includes(t))) matched.push(item.key);
+      }
+      // Identify nice-to-have skills from JD that might not yet be prominent
+      const bonusTerms = [
+        'GA4', 'Google Tag Manager', 'HubSpot', 'Zoho CRM', 'Make / Zapier',
+        'A/B Testing', 'CRO', 'ROAS Optimisation', 'Prompt Engineering', 'SEO',
+        'Klaviyo', 'Shopify', 'WordPress', 'Looker Studio'
+      ];
+      for (const term of bonusTerms) {
+        if (lower.includes(term.toLowerCase()) || (term === 'Make / Zapier' && (lower.includes('make') || lower.includes('zapier')))) {
+          missing.push(term);
+        }
+      }
+      return { matched, missing };
+    }
+
+    function extractJdPosition(jdText) {
+      const roleLine = jdText.match(/(?:job title|position|role)\s*[:\-]\s*([^\n\r|]{3,65})/i);
+      if (roleLine) return roleLine[1].trim();
+      const titleMatch = jdText.match(/\b((?:Senior|Sr\.?|Lead|Growth|Performance|Digital|Healthcare|Pharmaceutical|Social Media|Paid Media|Marketing Automation|CRM)?\s*(?:Digital Marketing|Performance Marketing|Growth Marketing|Paid Acquisition|Marketing Automation|Social Media|CRM)\s*(?:Manager|Specialist|Executive|Coordinator|Strategist|Lead|Associate))\b/i);
+      return titleMatch ? titleMatch[1].replace(/\s+/g, ' ').trim() : '';
+    }
+
+    function inferHeadline(jdText, track, defaultHeadline, signals) {
+      const override = els.roleOverride.value.trim();
+      const lower = jdText.toLowerCase();
+      if (!lower.trim() && !override) return defaultHeadline;
+
+      const jdTitle = override || extractJdPosition(jdText);
+      const isPharma = track === 'pharma' || /(pharma|healthcare|medical|therapeutic)/.test(lower);
+      const baseTitle = isPharma
+        ? 'Healthcare Digital Marketing & AI Automation Specialist'
+        : 'Digital Marketing & AI Automation Specialist';
+
+      const pillars = (signals?.matched || []).slice(0, 3);
+      const specSuffix = pillars.length ? ` (Specialized in ${pillars.join(', ')})` : '';
+
+      if (jdTitle && jdTitle.toLowerCase() !== baseTitle.toLowerCase()) {
+        return `${jdTitle} | ${baseTitle}${specSuffix}`;
+      }
+      return `${baseTitle}${specSuffix}`;
+    }
+
+    function buildTailoredResume() {
+      if (!baseProfile) return;
+      const track = document.querySelector('input[name="track"]:checked').value;
+      const country = getCountry();
+      const jd = els.jd.value.trim();
+      const brag = els.bragMode.checked;
+      const selectedEmphasis = Array.from(document.querySelectorAll('input[name="emphasis"]:checked')).map(el => el.value);
+      const signals = extractJdSignals(jd);
+
+      // Auto-add emphasis from JD signals if none manually checked
+      const activeEmphasis = new Set(selectedEmphasis);
+      if (jd) {
+        if (signals.matched.some(k => /Ads|Performance/.test(k))) activeEmphasis.add('ads');
+        if (signals.matched.some(k => /AI|Automation|API/.test(k))) activeEmphasis.add('ai');
+        if (signals.matched.some(k => /CRM|Lead|Email|WhatsApp/.test(k))) activeEmphasis.add('crm');
+        if (signals.matched.some(k => /Social|Content/.test(k))) activeEmphasis.add('social');
+        if (track === 'pharma' || signals.matched.some(k => /Pharma/.test(k))) activeEmphasis.add('pharma');
+      }
+
+      const defaultHeadline = track === 'pharma' ? baseProfile.headline_pharma : baseProfile.headline_general;
+      const headline = inferHeadline(jd, track, defaultHeadline, signals);
+
+      const loc = els.tzHeader.checked && country.locationText
+        ? country.locationText
+        : baseProfile.location;
+      const contactParts = [loc, baseProfile.phone, baseProfile.email];
+      const linkUrl = els.linkedin.value.trim() || baseProfile.linkedin || baseProfile.portfolio;
+      if (linkUrl) contactParts.push(linkUrl);
+      const contactLine = contactParts.filter(Boolean).join(' | ');
+
+      // Summary tailoring
+      let summary = track === 'pharma' ? baseProfile.summaries.pharma : baseProfile.summaries.general;
+      if (brag) {
+        summary = `High-impact ${summary.charAt(0).toLowerCase()}${summary.slice(1)}`;
+      }
+      if (country.id !== 'india' && country.id !== 'us-async') {
+        summary += ` Experienced in international market campaigns and ready for full async/live collaboration aligned with ${country.tz}.`;
+      }
+
+      // Experience bullets tailoring & priority sorting
+      const experience = baseProfile.experience.map((exp, idx) => {
+        let bullets = [...(track === 'pharma' ? exp.bullets_pharma : exp.bullets_general)];
+        if (idx === 0) {
+          if (brag) {
+            bullets = bullets.map(b => {
+              if (b.startsWith('Manage Meta Ads')) {
+                return 'Spearhead full-funnel Meta Ads and Google Ads lead-generation campaigns, continuously optimizing targeting, creatives, and CPL/ROAS performance.';
+              }
+              if (b.startsWith('Develop AI-powered')) {
+                return 'Architect custom AI-powered tools, automated Meta Ads reporting pipelines, and API workflows—eliminating repetitive manual tasks and reducing SaaS overhead.';
+              }
+              if (b.startsWith('Manage the lead lifecycle')) {
+                return 'Own end-to-end lead lifecycle architecture from paid/organic capture and qualification to CRM integration, automated nurturing, and sales routing.';
+              }
+              return b;
+            });
+          }
+          // Sort primary role bullets so JD-relevant ones lead first
+          bullets.sort((a, b) => scoreBullet(b, jd, activeEmphasis) - scoreBullet(a, jd, activeEmphasis));
+        }
+        return {
+          role: exp.role,
+          company: exp.company,
+          dates: exp.dates,
+          note: exp.note || '',
+          bullets: bullets.map(b => applySpelling(b, country.spelling))
+        };
+      });
+
+      // Projects ordering
+      const projects = [...baseProfile.projects].sort(
+        (a, b) => scoreBullet(b.name + ' ' + b.description, jd, activeEmphasis) - scoreBullet(a.name + ' ' + a.description, jd, activeEmphasis)
+      ).map(p => ({
+        name: p.name,
+        description: applySpelling(p.description, country.spelling)
+      }));
+
+      // Skills prioritization + matched JD skills + clicked bonus skills
+      const baseSkills = track === 'pharma' ? baseProfile.skills_pharma : baseProfile.skills_general;
+      const mergedSkills = [...baseSkills];
+      for (const s of signals.matched) {
+        if (!mergedSkills.some(x => x.toLowerCase() === s.toLowerCase())) mergedSkills.push(s);
+      }
+      for (const s of extraSkills) {
+        if (!mergedSkills.some(x => x.toLowerCase() === s.toLowerCase())) mergedSkills.push(s);
+      }
+      mergedSkills.sort((a, b) => scoreSkill(b, jd, activeEmphasis) - scoreSkill(a, jd, activeEmphasis));
+
+      const finalData = {
+        name: baseProfile.name,
+        headline: applySpelling(headline, country.spelling),
+        contact_line: contactLine,
+        summary: applySpelling(summary, country.spelling),
+        experience,
+        projects,
+        skills: mergedSkills.slice(0, 18).map(s => applySpelling(s, country.spelling)),
+        education: baseProfile.education,
+        paper: country.paper,
+        filename: `${baseProfile.name.replace(/\s+/g, '_')}_${country.id}_Resume.pdf`
+      };
+
+      currentTailored = finalData;
+      renderPreview(finalData);
+      els.plain.value = toPlainText(finalData);
+      renderKeywords(signals, mergedSkills);
+    }
+
+    function scoreBullet(text, jd, emphasisSet) {
+      const lower = text.toLowerCase();
+      let score = 0;
+      if (emphasisSet.has('ads') && /(meta ads|google ads|lead generation|campaign|product sales)/.test(lower)) score += 4;
+      if (emphasisSet.has('ai') && /(ai|automation|automated|workflow|api|verification|video)/.test(lower)) score += 4;
+      if (emphasisSet.has('crm') && /(crm|lead lifecycle|whatsapp|email|chatbot|nurturing)/.test(lower)) score += 4;
+      if (emphasisSet.has('social') && /(social|instagram|youtube|reel|followers|views|organic)/.test(lower)) score += 4;
+      if (emphasisSet.has('pharma') && /(therapeutic|pharmaceutical|group companies)/.test(lower)) score += 4;
+      if (jd) {
+        const words = jd.toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length > 3);
+        const uniq = new Set(words);
+        for (const w of uniq) {
+          if (lower.includes(w)) score += 1;
+        }
+      }
+      return score;
+    }
+
+    function scoreSkill(skill, jd, emphasisSet) {
+      const lower = skill.toLowerCase();
+      let score = 0;
+      if (jd && jd.toLowerCase().includes(lower)) score += 6;
+      if (emphasisSet.has('ads') && /(meta|google|lead|marketing|analytics)/.test(lower)) score += 3;
+      if (emphasisSet.has('ai') && /(ai|automation|api|pabbly)/.test(lower)) score += 3;
+      if (emphasisSet.has('crm') && /(crm|lifecycle|whatsapp|email)/.test(lower)) score += 3;
+      if (emphasisSet.has('pharma') && /(pharma|b2b)/.test(lower)) score += 3;
+      return score;
+    }
+
+    function renderKeywords(signals, currentSkills) {
+      if (!els.jd.value.trim()) {
+        els.kwBox.hidden = true;
+        return;
+      }
+      els.kwBox.hidden = false;
+      els.kwSummary.textContent = `${signals.matched.length} JD skill groups matched`;
+      els.kwMatched.innerHTML = signals.matched.map(k => `<span class="kw-tag kw-hit">✓ ${escapeHtml(k)}</span>`).join('');
+
+      const addable = signals.missing.filter(m => !currentSkills.some(s => s.toLowerCase() === m.toLowerCase()));
+      els.kwMissingHint.hidden = addable.length === 0;
+      els.kwMissing.innerHTML = addable.map(m =>
+        `<button type="button" class="kw-add" data-skill="${escapeHtml(m)}">+ ${escapeHtml(m)}</button>`
+      ).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+    }
+
+    function renderPreview(d) {
+      const expHtml = d.experience.map(e => {
+        const note = e.note ? ` (${escapeHtml(e.note)})` : '';
+        const lis = e.bullets.map(b => `<li>${escapeHtml(b)}</li>`).join('');
+        return `<div class="r-exp-head">${escapeHtml(e.role)} | ${escapeHtml(e.company)} | ${escapeHtml(e.dates)}${note}</div><ul>${lis}</ul>`;
+      }).join('');
+      const projHtml = d.projects.map(p => `<li><strong>${escapeHtml(p.name)}:</strong> ${escapeHtml(p.description)}</li>`).join('');
+
+      els.paper.innerHTML = `
+        <div class="r-name">${escapeHtml(d.name)}</div>
+        <div class="r-headline">${escapeHtml(d.headline)}</div>
+        <div class="r-contact">${escapeHtml(d.contact_line)}</div>
+        <div class="r-sec">Professional Summary</div>
+        <p>${escapeHtml(d.summary)}</p>
+        <div class="r-sec">Professional Experience</div>
+        ${expHtml}
+        <div class="r-sec">Key Projects</div>
+        <ul>${projHtml}</ul>
+        <div class="r-sec">Core Skills</div>
+        <p>${d.skills.map(escapeHtml).join(' | ')}</p>
+        <div class="r-sec">Education &amp; Professional Development</div>
+        <div class="r-deg">${escapeHtml(d.education.degree)}</div>
+        ${d.education.certs ? `<div>${escapeHtml(d.education.certs)}</div>` : ''}
+      `;
+    }
+
+    function toPlainText(d) {
+      const lines = [
+        d.name,
+        d.headline,
+        d.contact_line,
+        '',
+        'PROFESSIONAL SUMMARY',
+        d.summary,
+        '',
+        'PROFESSIONAL EXPERIENCE'
+      ];
+      for (const e of d.experience) {
+        const note = e.note ? ` (${e.note})` : '';
+        lines.push(`${e.role} | ${e.company} | ${e.dates}${note}`);
+        for (const b of e.bullets) lines.push(`• ${b}`);
+      }
+      lines.push('', 'KEY PROJECTS');
+      for (const p of d.projects) lines.push(`• ${p.name}: ${p.description}`);
+      lines.push('', 'CORE SKILLS', d.skills.join(' | '));
+      lines.push('', 'EDUCATION & PROFESSIONAL DEVELOPMENT', d.education.degree);
+      if (d.education.certs) lines.push(d.education.certs);
+      return lines.join('\n');
+    }
+
+    // Modern Web Guidance: Accessible Copy Button + Invoker Commands fallback + HTTP LAN execCommand fallback
+    const copyTimers = new WeakMap();
+    let lastAnnouncement = '';
+
+    function legacyCopy(text) {
+      const prev = document.activeElement;
+      const field = Object.assign(document.createElement('textarea'), { value: text });
+      field.setAttribute('readonly', '');
+      field.style.cssText = 'position:fixed;inset-block-start:0;opacity:0';
+      document.body.append(field);
+      field.select();
+      try { return document.execCommand('copy'); }
+      finally { field.remove(); prev?.focus({ preventScroll: true }); }
+    }
+
+    function reportCopy(button, ok) {
+      const tip = button.nextElementSibling;
+      clearTimeout(copyTimers.get(button));
+      button.removeAttribute('data-copied');
+      button.removeAttribute('data-failed');
+      let msg = ok ? 'Copied' : 'Copy failed';
+      if (msg === lastAnnouncement) msg += '\u00A0';
+      lastAnnouncement = msg;
+      tip.textContent = '';
+      void button.offsetWidth;
+      button.setAttribute(ok ? 'data-copied' : 'data-failed', '');
+      requestAnimationFrame(() => { tip.textContent = msg; });
+      copyTimers.set(button, setTimeout(() => {
+        button.removeAttribute('data-copied');
+        button.removeAttribute('data-failed');
+        tip.textContent = '';
+      }, 2000));
+    }
+
+    async function copyTarget(button, target) {
+      const text = target.matches('input, textarea') ? target.value : target.innerText.trim();
+      if (!text) return;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+        } else if (!legacyCopy(text)) {
+          throw new Error('Copy failed');
+        }
+        reportCopy(button, true);
+      } catch {
+        reportCopy(button, legacyCopy(text));
+      }
+    }
+
+    document.addEventListener('command', (ev) => {
+      if (ev.command === '--copy') copyTarget(ev.source, ev.target);
+    }, true);
+    if (!('CommandEvent' in window)) {
+      document.addEventListener('click', (ev) => {
+        if (ev.defaultPrevented) return;
+        const btn = ev.target.closest('button[command="--copy"]');
+        if (!btn) return;
+        const target = document.getElementById(btn.getAttribute('commandfor'));
+        if (target) copyTarget(btn, target);
+      });
+    }
+
+    async function loadProfile(forceServer = false) {
+      const savedLocal = !forceServer && localStorage.getItem('rt_profile_json');
+      if (savedLocal) {
+        try {
+          baseProfile = JSON.parse(savedLocal);
+          els.profileJson.value = JSON.stringify(baseProfile, null, 2);
+          els.profileBadge.textContent = 'Browser-saved profile';
+          buildTailoredResume();
+          return;
+        } catch {}
+      }
+      try {
+        const res = await fetch('/api/profile');
+        if (res.ok) {
+          const data = await res.json();
+          baseProfile = data.profile;
+          serverAiReady = Boolean(data.ai_ready);
+          els.profileJson.value = JSON.stringify(baseProfile, null, 2);
+          els.profileBadge.textContent = (data.is_local ? 'Local profile' : 'Template') + (serverAiReady ? ' • AI Ready' : '');
+          buildTailoredResume();
+          return;
+        }
+      } catch {}
+      // Static fallback (e.g. GitHub Pages)
+      try {
+        const res = await fetch('./profile.example.json');
+        baseProfile = await res.json();
+        els.profileJson.value = JSON.stringify(baseProfile, null, 2);
+        els.profileBadge.textContent = 'Template (edit in Optional panel)';
+        buildTailoredResume();
+      } catch {
+        els.profileBadge.textContent = 'Offline template';
+      }
+    }
+
+    async function tailorViaDirectGemini(payload) {
+      const roleHint = payload.role_override
+        ? `Requested Target Title: ${payload.role_override}`
+        : 'Extract the exact job title/position from the Job Description.';
+      const bragInst = payload.brag_mode
+        ? 'Position the candidate decisively as an absolute, no-doubt top fit for this exact role using strong ownership verbs, JD keywords, and real metrics—without inventing fake employers, degrees, or numbers.'
+        : 'Keep framing sharp, confident, ATS-aligned, and strictly grounded in the candidate profile.';
+      const prompt = `You are an elite executive resume strategist and ATS optimization specialist.
+Rewrite the candidate's entire resume so a hiring manager feels without doubt this candidate was built for this role.
+Headline MUST follow: "<Exact JD Job Title> | Digital Marketing & AI Automation Specialist (Specialised in <top 2-3 JD focus areas>)".
+Preserve all real employers, dates, degrees, and numbers. Preserve all experience entries in reverse chronological order (5-6 bullets for the most recent role, 1-2 for earlier roles, keeping any role notes), all projects, 14-18 skills, and fit_pitch (2 sentences) to fit ONE page.
+Return ONLY valid JSON with keys: headline, summary, experience ([{role, company, dates, note, bullets}]), projects ([{name, description}]), skills ([...]), fit_pitch.
+Track: ${payload.track}
+${roleHint}
+Target Market: ${payload.country_label}
+Country Standards: ${payload.country_rules}
+Emphasis: ${payload.emphasis.join(', ') || 'Full JD Alignment'}
+Framing: ${bragInst}
+Candidate Profile JSON: ${JSON.stringify(payload.profile)}
+Job Description: ${payload.jd.slice(0, 8000)}`;
+
+      const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': payload.api_key.trim() },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: { responseMimeType: 'application/json' }
+        })
+      });
+      if (!res.ok) throw new Error(`Gemini error (${res.status})`);
+      const data = await res.json();
+      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!text) throw new Error('Empty Gemini response');
+      return JSON.parse(text);
+    }
+
+    async function runTailor(useAi = true) {
+      if (!baseProfile) return;
+      buildTailoredResume();
+      els.fitPitch.hidden = true;
+      els.fitPitch.textContent = '';
+
+      const hasJd = Boolean(els.jd.value.trim());
+      const browserKey = els.apiKey.value.trim();
+      const canAi = useAi && hasJd && (serverAiReady || Boolean(browserKey));
+      if (!canAi) {
+        els.status.textContent = hasJd
+          ? 'Tailored locally with built-in JD matcher.'
+          : 'Paste a Job Description and click Tailor & Rewrite Resume.';
+        return;
+      }
+
+      const btn = document.getElementById('tailorBtn');
+      btn.disabled = true;
+      els.status.textContent = 'Rewriting full resume for maximum JD fit with Gemini AI…';
+      try {
+        const track = document.querySelector('input[name="track"]:checked').value;
+        const country = getCountry();
+        const emphasis = Array.from(document.querySelectorAll('input[name="emphasis"]:checked')).map(el => el.value);
+        const payload = {
+          profile: baseProfile,
+          jd: els.jd.value,
+          country_label: country.label,
+          country_rules: country.rules,
+          track,
+          role_override: els.roleOverride.value.trim(),
+          emphasis,
+          brag_mode: els.bragMode.checked,
+          api_key: browserKey
+        };
+        let ai = null;
+        try {
+          const res = await fetch('/api/tailor-ai', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (res.ok) {
+            ai = await res.json();
+          } else if (!browserKey) {
+            const err = await res.json().catch(() => ({ detail: 'AI endpoint unavailable' }));
+            throw new Error(err.detail);
+          }
+        } catch (err) {
+          if (!browserKey) throw err;
+        }
+        if (!ai && browserKey) {
+          ai = await tailorViaDirectGemini(payload);
+        }
+        if (ai.headline) currentTailored.headline = applySpelling(ai.headline, country.spelling);
+        if (ai.summary) currentTailored.summary = applySpelling(ai.summary, country.spelling);
+        if (Array.isArray(ai.experience) && ai.experience.length) {
+          currentTailored.experience = ai.experience.map(item => ({
+            role: item.role || '',
+            company: item.company || '',
+            dates: item.dates || '',
+            note: item.note || '',
+            bullets: Array.isArray(item.bullets) ? item.bullets.map(b => applySpelling(b, country.spelling)) : []
+          }));
+        }
+        if (Array.isArray(ai.projects) && ai.projects.length) {
+          currentTailored.projects = ai.projects.map(p => ({
+            name: p.name || '',
+            description: applySpelling(p.description || '', country.spelling)
+          }));
+        }
+        if (Array.isArray(ai.skills) && ai.skills.length) {
+          currentTailored.skills = ai.skills.map(s => applySpelling(s, country.spelling));
+        }
+        if (ai.fit_pitch) {
+          els.fitPitch.textContent = ai.fit_pitch;
+          els.fitPitch.hidden = false;
+        }
+        renderPreview(currentTailored);
+        els.plain.value = toPlainText(currentTailored);
+        els.status.textContent = 'AI-rewritten resume ready for this exact role.';
+      } catch (err) {
+        els.status.textContent = (err.message || 'AI rewrite failed') + ' — showing local tailored version.';
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    document.getElementById('tailorForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      runTailor(true);
+    });
+
+    document.getElementById('localTailorBtn').addEventListener('click', () => runTailor(false));
+
+    els.country.addEventListener('change', () => { updateTzCard(); buildTailoredResume(); });
+    document.querySelectorAll('input[name="track"], input[name="emphasis"], #bragMode, #tzHeader').forEach(el => {
+      el.addEventListener('change', buildTailoredResume);
+    });
+
+    els.kwMissing.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-skill]');
+      if (!btn) return;
+      extraSkills.add(btn.getAttribute('data-skill'));
+      buildTailoredResume();
+    });
+
+    document.getElementById('saveProfileBtn').addEventListener('click', () => {
+      try {
+        const parsed = JSON.parse(els.profileJson.value);
+        localStorage.setItem('rt_profile_json', JSON.stringify(parsed));
+        baseProfile = parsed;
+        els.profileBadge.textContent = 'Browser-saved profile';
+        buildTailoredResume();
+        els.status.textContent = 'Profile saved to this browser.';
+      } catch {
+        els.status.textContent = 'Invalid JSON in profile editor.';
+      }
+    });
+
+    document.getElementById('resetProfileBtn').addEventListener('click', () => {
+      localStorage.removeItem('rt_profile_json');
+      loadProfile(true);
+      els.status.textContent = 'Reloaded profile from server.';
+    });
+
+    els.linkedin.value = localStorage.getItem('rt_linkedin') || '';
+    els.apiKey.value = localStorage.getItem('rt_gemini_key') || '';
+    els.linkedin.addEventListener('input', () => {
+      localStorage.setItem('rt_linkedin', els.linkedin.value);
+      buildTailoredResume();
+    });
+    els.apiKey.addEventListener('input', () => {
+      localStorage.setItem('rt_gemini_key', els.apiKey.value);
+    });
+
+    document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+    document.getElementById('downloadPdfBtn').addEventListener('click', async () => {
+      if (!currentTailored) return;
+      const btn = document.getElementById('downloadPdfBtn');
+      btn.disabled = true;
+      els.status.textContent = 'Generating 1-page PDF…';
+      try {
+        const res = await fetch('/api/pdf', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(currentTailored)
+        });
+        if (!res.ok) throw new Error(await res.text());
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = Object.assign(document.createElement('a'), { href: url, download: currentTailored.filename });
+        document.body.append(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        els.status.textContent = `Downloaded ${currentTailored.filename} (verified 1 page).`;
+      } catch {
+        els.status.textContent = 'Server PDF unavailable here — opening browser Print / Save PDF.';
+        window.print();
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // (AI tailor handled by runTailor)
+
+    initCountries();
+    loadProfile();
+  </script>
+</body>
+</html>
