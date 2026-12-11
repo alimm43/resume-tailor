@@ -312,6 +312,42 @@
     <!-- Left Column: Controls -->
     <section class="card controls-col" aria-label="Tailoring Controls">
       <form id="tailorForm" class="stack">
+        <details class="panel" id="setupPanel">
+          <summary>0. My Resume &amp; API Key (saved on this device)</summary>
+          <div class="stack" style="margin-top:0.6rem;">
+            <div class="field">
+              <label for="apiKeyInput">Gemini API Key (powers AI parsing &amp; JD rewrite)</label>
+              <input type="password" id="apiKeyInput" placeholder="Paste Gemini key (saved only in this browser)" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="resumeFileInput">Upload Resume PDF or TXT</label>
+              <input type="file" id="resumeFileInput" accept=".pdf,.txt,application/pdf,text/plain">
+            </div>
+            <div class="field">
+              <label for="resumeTextInput">Or Paste Resume Text</label>
+              <textarea id="resumeTextInput" style="min-height:110px;" placeholder="Paste your full resume text here (or upload a PDF above), then tap Import &amp; Save Resume…"></textarea>
+              <div class="btn-row">
+                <button type="button" class="btn" id="importResumeBtn">Import &amp; Save Resume</button>
+              </div>
+              <span class="hint" id="importHint">Saved strictly in this browser's localStorage — never uploaded to GitHub.</span>
+            </div>
+            <div class="field">
+              <label for="linkedinInput">LinkedIn / Portfolio URL (optional)</label>
+              <input type="url" id="linkedinInput" placeholder="https://linkedin.com/in/…" autocorrect="off" autocapitalize="none" spellcheck="false">
+            </div>
+            <details class="panel">
+              <summary>Advanced: Edit Raw Profile JSON</summary>
+              <div class="stack" style="margin-top:0.5rem;">
+                <textarea id="profileJsonInput" style="min-height:110px; font-family:monospace; font-size:0.82rem;"></textarea>
+                <div class="btn-row">
+                  <button type="button" class="btn secondary" id="saveProfileBtn">Save JSON</button>
+                  <button type="button" class="btn secondary" id="resetProfileBtn">Reset Profile</button>
+                </div>
+              </div>
+            </details>
+          </div>
+        </details>
+
         <fieldset>
           <legend>1. Base Track</legend>
           <div class="radio-grid">
@@ -336,6 +372,42 @@
           <input type="text" id="roleOverride" name="roleOverride" placeholder="Auto-detected from JD if blank">
         </div>
 
+        <details class="panel" id="setupPanel">
+          <summary>0. My Resume &amp; API Key (saved on this device)</summary>
+          <div class="stack" style="margin-top:0.6rem;">
+            <div class="field">
+              <label for="apiKeyInput">Gemini API Key (powers AI parsing &amp; JD rewrite)</label>
+              <input type="password" id="apiKeyInput" placeholder="Paste Gemini key (saved only in this browser)" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="resumeFileInput">Upload Resume PDF or TXT</label>
+              <input type="file" id="resumeFileInput" accept=".pdf,.txt,application/pdf,text/plain">
+            </div>
+            <div class="field">
+              <label for="resumeTextInput">Or Paste Resume Text</label>
+              <textarea id="resumeTextInput" style="min-height:110px;" placeholder="Paste your full resume text here (or upload a PDF above), then tap Import &amp; Save Resume…"></textarea>
+              <div class="btn-row">
+                <button type="button" class="btn" id="importResumeBtn">Import &amp; Save Resume</button>
+              </div>
+              <span class="hint" id="importHint">Saved strictly in this browser's localStorage — never uploaded to GitHub.</span>
+            </div>
+            <div class="field">
+              <label for="linkedinInput">LinkedIn / Portfolio URL (optional)</label>
+              <input type="url" id="linkedinInput" placeholder="https://linkedin.com/in/…" autocorrect="off" autocapitalize="none" spellcheck="false">
+            </div>
+            <details class="panel">
+              <summary>Advanced: Edit Raw Profile JSON</summary>
+              <div class="stack" style="margin-top:0.5rem;">
+                <textarea id="profileJsonInput" style="min-height:110px; font-family:monospace; font-size:0.82rem;"></textarea>
+                <div class="btn-row">
+                  <button type="button" class="btn secondary" id="saveProfileBtn">Save JSON</button>
+                  <button type="button" class="btn secondary" id="resetProfileBtn">Reset Profile</button>
+                </div>
+              </div>
+            </details>
+          </div>
+        </details>
+
         <fieldset>
           <legend>4. Skill Boost &amp; Framing</legend>
           <div class="chip-grid">
@@ -350,29 +422,6 @@
             <label class="pill"><input type="checkbox" id="tzHeader" name="tzHeader" checked> Show Remote IST Overlap in Header</label>
           </div>
         </fieldset>
-
-        <details class="panel">
-          <summary>Optional: LinkedIn / Portfolio / Gemini AI Key</summary>
-          <div class="stack" style="margin-top:0.6rem;">
-            <div class="field">
-              <label for="linkedinInput">LinkedIn / Portfolio URL (saved on device)</label>
-              <input type="url" id="linkedinInput" placeholder="https://linkedin.com/in/…" autocorrect="off" autocapitalize="none" spellcheck="false">
-            </div>
-            <div class="field">
-              <label for="apiKeyInput">Gemini API Key (optional for AI rewrite)</label>
-              <input type="password" id="apiKeyInput" placeholder="Leave blank for instant built-in tailoring" autocomplete="off">
-              <span class="hint">Stored only in this browser's localStorage. Built-in rule tailoring works without any key.</span>
-            </div>
-            <div class="field">
-              <label for="profileJsonInput">Edit Local Profile JSON (for GitHub Pages / mobile)</label>
-              <textarea id="profileJsonInput" style="min-height:110px; font-family:monospace; font-size:0.82rem;"></textarea>
-              <div class="btn-row">
-                <button type="button" class="btn secondary" id="saveProfileBtn">Save to Browser</button>
-                <button type="button" class="btn secondary" id="resetProfileBtn">Reload Server Profile</button>
-              </div>
-            </div>
-          </div>
-        </details>
 
         <div class="btn-row">
           <button type="submit" class="btn teal" id="tailorBtn">Tailor &amp; Rewrite Resume</button>
@@ -541,6 +590,9 @@
       tzHeader: document.getElementById('tzHeader'),
       linkedin: document.getElementById('linkedinInput'),
       apiKey: document.getElementById('apiKeyInput'),
+      setupPanel: document.getElementById('setupPanel'),
+      resumeFile: document.getElementById('resumeFileInput'),
+      resumeText: document.getElementById('resumeTextInput'),
       profileJson: document.getElementById('profileJsonInput'),
       profileBadge: document.getElementById('profileBadge'),
       status: document.getElementById('statusLine'),
@@ -927,7 +979,8 @@
         if (!res.ok) throw new Error('Template fetch failed');
         baseProfile = await res.json();
         els.profileJson.value = JSON.stringify(baseProfile, null, 2);
-        els.profileBadge.textContent = 'Template (paste your JSON in Optional)';
+        els.profileBadge.textContent = 'Template (add your resume in Step 0)';
+        els.setupPanel.open = true;
         buildTailoredResume();
       } catch {
         els.profileBadge.textContent = 'Offline template';
@@ -1075,6 +1128,205 @@ Job Description: ${payload.jd.slice(0, 8000)}`;
       extraSkills.add(btn.getAttribute('data-skill'));
       buildTailoredResume();
     });
+
+    async function extractPdfText(file) {
+      const pdfjs = await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs');
+      pdfjs.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';
+      const buf = await file.arrayBuffer();
+      const doc = await pdfjs.getDocument({ data: buf }).promise;
+      const pages = [];
+      for (let i = 1; i <= doc.numPages; i++) {
+        const page = await doc.getPage(i);
+        const content = await page.getTextContent();
+        let line = '';
+        let lastY = null;
+        const pageLines = [];
+        for (const item of content.items) {
+          const y = item.transform ? Math.round(item.transform[5]) : null;
+          if (lastY !== null && y !== null && Math.abs(y - lastY) > 4) {
+            if (line.trim()) pageLines.push(line.trim());
+            line = '';
+          }
+          line += (line ? ' ' : '') + item.str;
+          lastY = y;
+        }
+        if (line.trim()) pageLines.push(line.trim());
+        pages.push(pageLines.join('\n'));
+      }
+      return pages.join('\n\n');
+    }
+
+    function parseResumeTextLocal(rawText) {
+      const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const name = lines[0] || 'YOUR NAME';
+      const headline = lines[1] || 'Digital Marketing Specialist';
+      const contactLine = lines[2] || '';
+      const emailMatch = rawText.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i);
+      const phoneMatch = rawText.match(/\+?\d[\d\s\-()]{7,18}\d/);
+      const parts = contactLine.split('|').map(s => s.trim()).filter(Boolean);
+      const location = parts.find(p => !p.includes('@') && !/\d{6}/.test(p)) || 'India';
+
+      const secIdx = {};
+      const headings = [
+        ['summary', /^(?:professional\s+)?summary$/i],
+        ['experience', /^(?:professional\s+|work\s+)?experience$/i],
+        ['projects', /^(?:key\s+)?projects$/i],
+        ['skills', /^(?:core\s+|key\s+)?skills$/i],
+        ['education', /^education(?:\s*&\s*professional\s*development)?$/i]
+      ];
+      lines.forEach((l, i) => {
+        for (const [k, re] of headings) {
+          if (re.test(l) && secIdx[k] === undefined) secIdx[k] = i;
+        }
+      });
+      const ordered = Object.entries(secIdx).sort((a, b) => a[1] - b[1]);
+      const sliceSec = (key) => {
+        const pos = ordered.findIndex(([k]) => k === key);
+        if (pos === -1) return [];
+        const start = ordered[pos][1] + 1;
+        const end = pos + 1 < ordered.length ? ordered[pos + 1][1] : lines.length;
+        return lines.slice(start, end);
+      };
+
+      const summary = sliceSec('summary').join(' ') || 'Experienced professional ready for remote and local roles.';
+      const expLines = sliceSec('experience');
+      const experience = [];
+      let cur = null;
+      for (const l of expLines) {
+        if (l.includes('|') && !/^[•\-*]/.test(l)) {
+          if (cur) experience.push(cur);
+          const p = l.split('|').map(x => x.trim());
+          cur = {
+            role: p[0] || '',
+            company: p[1] || '',
+            dates: p[2] || '',
+            note: '',
+            bullets_general: [],
+            bullets_pharma: []
+          };
+        } else if (cur) {
+          const clean = l.replace(/^[•\-*]\s*/, '');
+          cur.bullets_general.push(clean);
+          cur.bullets_pharma.push(clean);
+        }
+      }
+      if (cur) experience.push(cur);
+
+      const projects = sliceSec('projects').map(l => {
+        const clean = l.replace(/^[•\-*]\s*/, '');
+        const idx = clean.indexOf(':');
+        return idx > 0
+          ? { name: clean.slice(0, idx).trim(), description: clean.slice(idx + 1).trim() }
+          : { name: 'Project', description: clean };
+      });
+
+      const skills = sliceSec('skills').join(' | ').split(/[|,]/).map(s => s.trim()).filter(Boolean);
+      const eduLines = sliceSec('education');
+
+      return {
+        name,
+        headline_general: headline,
+        headline_pharma: headline,
+        location,
+        phone: phoneMatch ? phoneMatch[0].trim() : '',
+        email: emailMatch ? emailMatch[0].trim() : '',
+        linkedin: '',
+        portfolio: '',
+        summaries: { general: summary, pharma: summary },
+        experience: experience.length ? experience : baseProfile.experience,
+        projects: projects.length ? projects : baseProfile.projects,
+        skills_general: skills.length ? skills : baseProfile.skills_general,
+        skills_pharma: skills.length ? skills : baseProfile.skills_pharma,
+        education: {
+          degree: eduLines[0] || baseProfile.education.degree,
+          certs: eduLines.slice(1).join(' | ')
+        }
+      };
+    }
+
+    async function parseResumeTextWithGemini(rawText, key) {
+      const prompt = `Convert this raw resume text into the exact JSON schema below. Preserve all real employers, dates, metrics, education, and skills accurately without inventing anything.
+Return ONLY valid JSON:
+{
+  "name": "...",
+  "headline_general": "...",
+  "headline_pharma": "...",
+  "location": "...",
+  "phone": "...",
+  "email": "...",
+  "linkedin": "",
+  "portfolio": "",
+  "summaries": { "general": "...", "pharma": "..." },
+  "experience": [{ "role": "...", "company": "...", "dates": "...", "note": "", "bullets_general": ["..."], "bullets_pharma": ["..."] }],
+  "projects": [{ "name": "...", "description": "..." }],
+  "skills_general": ["..."],
+  "skills_pharma": ["..."],
+  "education": { "degree": "...", "certs": "..." }
+}
+Resume text:
+${rawText.slice(0, 12000)}`;
+      const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: { responseMimeType: 'application/json' }
+        })
+      });
+      if (!res.ok) throw new Error(`Gemini parse error (${res.status})`);
+      const data = await res.json();
+      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      return JSON.parse(text);
+    }
+
+    async function importResumeFromText() {
+      const raw = els.resumeText.value.trim();
+      if (!raw) {
+        els.status.textContent = 'Upload a resume PDF or paste your resume text first.';
+        return;
+      }
+      const btn = document.getElementById('importResumeBtn');
+      btn.disabled = true;
+      els.status.textContent = 'Importing resume into this browser…';
+      try {
+        const key = els.apiKey.value.trim();
+        const parsed = key ? await parseResumeTextWithGemini(raw, key) : parseResumeTextLocal(raw);
+        localStorage.setItem('rt_profile_json', JSON.stringify(parsed));
+        baseProfile = parsed;
+        els.profileJson.value = JSON.stringify(parsed, null, 2);
+        els.profileBadge.textContent = 'Browser-saved profile';
+        els.setupPanel.open = false;
+        buildTailoredResume();
+        els.status.textContent = 'Your resume is saved in this browser! Paste any JD below.';
+      } catch (err) {
+        const fallback = parseResumeTextLocal(raw);
+        localStorage.setItem('rt_profile_json', JSON.stringify(fallback));
+        baseProfile = fallback;
+        els.profileJson.value = JSON.stringify(fallback, null, 2);
+        els.profileBadge.textContent = 'Browser-saved profile';
+        buildTailoredResume();
+        els.status.textContent = 'Imported with built-in parser (AI parse failed: ' + (err.message || 'error') + ').';
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    els.resumeFile.addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      els.status.textContent = `Reading ${file.name}…`;
+      try {
+        const text = file.name.toLowerCase().endsWith('.pdf')
+          ? await extractPdfText(file)
+          : await file.text();
+        els.resumeText.value = text;
+        await importResumeFromText();
+      } catch (err) {
+        els.status.textContent = 'Could not read PDF automatically — please paste your resume text below.';
+      }
+    });
+
+    document.getElementById('importResumeBtn').addEventListener('click', importResumeFromText);
 
     document.getElementById('saveProfileBtn').addEventListener('click', () => {
       try {
